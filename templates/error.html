@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} · Служба поддержки{% endblock %}
+{% block main_class %}narrow{% endblock %}
+{% block content %}
+<section class="panel form-panel">
+  <h1>{{ heading }}</h1>
+  <p>{{ message }}</p>
+  <a class="button primary" href="{{ url_for('index') }}">На главную</a>
+</section>
+{% endblock %}

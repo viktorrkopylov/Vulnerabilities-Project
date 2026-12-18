@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Заявка №{{ ticket.id }} · Служба поддержки{% endblock %}
+{% block main_class %}narrow{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('index') }}">← К заявкам</a>
+<div class="ticket-heading">
+  <p class="muted ticket-number">Заявка №{{ ticket.id }}</p>
+  <h1>{{ ticket.title }}</h1>
+</div>
+<article class="panel ticket-panel">
+  <dl class="ticket-meta">
+    <div><dt>Статус</dt><dd><span class="badge {{ ticket.status }}">{{ statuses[ticket.status] }}</span></dd></div>
+    <div><dt>Автор</dt><dd>{{ ticket.username }}</dd></div>
+    <div><dt>Создана</dt><dd><time datetime="{{ ticket.created_at }}">{{ ticket.created_at|local_time }}</time></dd></div>
+    {% if ticket.updated_at != ticket.created_at %}
+      <div><dt>Обновлена</dt><dd><time datetime="{{ ticket.updated_at }}">{{ ticket.updated_at|local_time }}</time></dd></div>
+    {% endif %}
+  </dl>
+  <section class="ticket-body" aria-labelledby="description-heading">
+    <h2 id="description-heading">Описание</h2>
+    <p class="description">{{ ticket.description }}</p>
+  </section>
+  {% if g.user.role == "operator" and next_status %}
+    <form class="ticket-actions" method="post" action="{{ url_for('update_status', ticket_id=ticket.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ session.csrf }}">
+      <input type="hidden" name="status" value="{{ next_status }}">
+      <button type="submit" class="button primary">{{ status_action[next_status] }}</button>
+    </form>
+  {% endif %}
+</article>
+{% endblock %}

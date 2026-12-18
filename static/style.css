@@ -1,0 +1,412 @@
+:root {
+  color-scheme: light;
+  --background: #f3f5f2;
+  --surface: #fff;
+  --text: #192720;
+  --muted: #54645b;
+  --line: #dce4dd;
+  --accent: #205942;
+  --accent-hover: #194733;
+  --accent-light: #e7f1ea;
+  --error: #9c2c31;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--background);
+}
+
+h1, h2, p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: .2em;
+}
+
+:focus-visible {
+  outline: 3px solid #3c8767;
+  outline-offset: 3px;
+}
+
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar-inner, .container {
+  width: min(100% - 2rem, 68rem);
+  margin-inline: auto;
+}
+
+.topbar-inner, .page-heading, .account, .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1rem;
+}
+
+.topbar-inner, .page-heading {
+  justify-content: space-between;
+}
+
+.topbar-inner {
+  min-height: 4.5rem;
+  padding-block: .75rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  color: var(--text);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--accent);
+  border-radius: .55rem;
+}
+
+.brand-mark::after {
+  content: "";
+  width: 1rem;
+  height: .75rem;
+  border: 2px solid white;
+  border-radius: .22rem .22rem .22rem 0;
+}
+
+.account-name {
+  display: grid;
+  color: var(--muted);
+  font-size: .75rem;
+  overflow-wrap: anywhere;
+}
+
+.account-name strong {
+  color: var(--text);
+  font-size: .875rem;
+}
+
+.container {
+  padding-block: 3rem;
+}
+
+.container.narrow {
+  max-width: 48rem;
+}
+
+.container.login {
+  max-width: 26rem;
+  padding-top: clamp(3rem, 10vh, 7rem);
+}
+
+.container.narrow > h1, .ticket-heading, .page-heading {
+  margin-bottom: 1.5rem;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .9rem;
+  box-shadow: 0 2px 6px #19272008;
+}
+
+.form-panel, .ticket-panel {
+  padding: clamp(1.25rem, 4vw, 2rem);
+}
+
+.form-panel h1 {
+  margin-bottom: 1.5rem;
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+}
+
+.form-panel p {
+  margin-bottom: 1rem;
+  color: var(--muted);
+}
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 2.65rem;
+  padding: .5rem .95rem;
+  border: 1px solid transparent;
+  border-radius: .55rem;
+  font: inherit;
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button.primary {
+  color: var(--surface);
+  background: var(--accent);
+}
+
+.button.primary:hover {
+  background: var(--accent-hover);
+}
+
+.button.secondary {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+.button.secondary:hover {
+  background: var(--background);
+}
+
+.status-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 1rem;
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .4rem .8rem;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  font-size: .9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.filter:hover, .filter.active {
+  color: var(--accent-hover);
+  background: var(--accent-light);
+  border-color: #b7cebe;
+}
+
+.filter span {
+  min-width: 1.4rem;
+  border-radius: 1rem;
+  background: var(--surface);
+  font-size: .78rem;
+  text-align: center;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border-radius: inherit;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th, td {
+  padding: .9rem 1.15rem;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  background: #f8faf8;
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 650;
+}
+
+td {
+  font-size: .9rem;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ticket-title {
+  width: 100%;
+  min-width: 12rem;
+  overflow-wrap: anywhere;
+  font-weight: 650;
+}
+
+.number, time {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.muted, .empty p, .ticket-meta dt {
+  color: var(--muted);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .2rem .65rem;
+  border-radius: 1rem;
+  font-size: .8rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.badge::before {
+  content: "";
+  width: .42rem;
+  height: .42rem;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.badge.new {
+  color: #35527a;
+  background: #eaf0fb;
+}
+
+.badge.in_progress {
+  color: #754c14;
+  background: #fff2d9;
+}
+
+.badge.closed {
+  color: #286246;
+  background: var(--accent-light);
+}
+
+.empty {
+  padding: 3rem 1.25rem;
+  text-align: center;
+}
+
+.empty h2:not(:last-child) {
+  margin-bottom: .4rem;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-size: .9rem;
+}
+
+.stack, .field {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.field {
+  gap: .35rem;
+}
+
+.field label {
+  font-weight: 650;
+}
+
+.field input, .field textarea {
+  width: 100%;
+  padding: .65rem .75rem;
+  border: 1px solid #b8c5bb;
+  border-radius: .5rem;
+  color: var(--text);
+  background: var(--surface);
+  font: inherit;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.field-error {
+  color: var(--error);
+  font-size: .875rem;
+}
+
+.notice {
+  margin-bottom: 1rem;
+  padding: .75rem 1rem;
+  border: 1px solid #b7cebe;
+  border-radius: .5rem;
+  color: var(--accent-hover);
+  background: var(--accent-light);
+}
+
+.notice.error {
+  border-color: #efcdd0;
+  color: var(--error);
+  background: #fff2f2;
+}
+
+.ticket-number {
+  margin-bottom: .3rem;
+  font-size: .9rem;
+}
+
+.ticket-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .9rem 2rem;
+  margin: 0;
+}
+
+.ticket-meta dt {
+  margin-bottom: .25rem;
+  font-size: .82rem;
+}
+
+.ticket-meta dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ticket-body, .ticket-actions {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.description {
+  margin-top: .5rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 36rem) {
+  .container {
+    padding-block: 2rem;
+  }
+
+  th, td {
+    padding-inline: .75rem;
+  }
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Поддержка{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="{{ url_for('index' if g.user else 'login') }}">
+        <span class="brand-mark" aria-hidden="true"></span> Служба поддержки
+      </a>
+      {% if g.user %}
+        <div class="account">
+          <div class="account-name">
+            <strong>{{ g.user.username }}</strong>
+            <span>{{ "Оператор" if g.user.role == "operator" else "Пользователь" }}</span>
+          </div>
+          <form method="post" action="{{ url_for('logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ session.csrf }}">
+            <button type="submit" class="button secondary">Выйти</button>
+          </form>
+        </div>
+      {% endif %}
+    </div>
+  </header>
+  <main class="container {% block main_class %}{% endblock %}">
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <p class="notice {{ category }}" role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

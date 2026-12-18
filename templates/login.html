@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Вход · Служба поддержки{% endblock %}
+{% block main_class %}login{% endblock %}
+{% block content %}
+<section class="panel form-panel" aria-labelledby="heading">
+  <h1 id="heading">Вход в систему</h1>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ session.csrf }}">
+    <div class="field">
+      <label for="username">Логин</label>
+      <input id="username" name="username" value="{{ username }}" maxlength="40"
+             autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    </div>
+    <div class="field">
+      <label for="password">Пароль</label>
+      <input id="password" type="password" name="password" maxlength="256" autocomplete="current-password" required>
+    </div>
+    <button class="button primary" type="submit">Войти</button>
+  </form>
+</section>
+{% endblock %}

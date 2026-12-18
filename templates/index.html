@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Заявки · Служба поддержки{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <h1>{{ "Все заявки" if g.user.role == "operator" else "Мои заявки" }}</h1>
+  {% if g.user.role == "user" %}
+    <a class="button primary" href="{{ url_for('new_ticket') }}">Создать заявку</a>
+  {% endif %}
+</div>
+<nav class="status-nav" aria-label="Фильтр по статусу">
+  <a class="filter{% if not selected %} active{% endif %}" href="{{ url_for('index') }}"
+     {% if not selected %}aria-current="page"{% endif %}>Все <span>{{ total }}</span></a>
+  {% for status, label in [('new', 'Новые'), ('in_progress', 'В работе'), ('closed', 'Закрытые')] %}
+    <a class="filter{% if selected == status %} active{% endif %}" href="{{ url_for('index', status=status) }}"
+       {% if selected == status %}aria-current="page"{% endif %}>{{ label }} <span>{{ counts[status] }}</span></a>
+  {% endfor %}
+</nav>
+<section class="panel">
+  {% if tickets %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">№</th>
+            <th scope="col">Тема</th>
+            {% if g.user.role == "operator" %}<th scope="col">Автор</th>{% endif %}
+            <th scope="col">Статус</th>
+            <th scope="col">Создана</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for ticket in tickets %}
+            <tr>
+              <td class="muted number">{{ ticket.id }}</td>
+              <td class="ticket-title"><a href="{{ url_for('ticket_detail', ticket_id=ticket.id) }}">{{ ticket.title }}</a></td>
+              {% if g.user.role == "operator" %}<td class="muted">{{ ticket.username }}</td>{% endif %}
+              <td><span class="badge {{ ticket.status }}">{{ statuses[ticket.status] }}</span></td>
+              <td class="muted"><time datetime="{{ ticket.created_at }}">{{ ticket.created_at|local_time }}</time></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty">
+      <h2>{{ "Заявок с этим статусом нет" if selected else "Заявок пока нет" }}</h2>
+      {% if selected %}
+        <a href="{{ url_for('index') }}">Показать все заявки</a>
+      {% elif g.user.role == "user" %}
+        <p>Создайте заявку, если вам нужна помощь.</p>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

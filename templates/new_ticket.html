@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Новая заявка · Служба поддержки{% endblock %}
+{% block main_class %}narrow{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('index') }}">← К заявкам</a>
+<h1>Новая заявка</h1>
+<form method="post" class="panel form-panel stack">
+  <input type="hidden" name="csrf_token" value="{{ session.csrf }}">
+  <div class="field">
+    <label for="title">Тема</label>
+    <input id="title" name="title" maxlength="120" value="{{ title }}" required
+           {% if errors.title %}aria-invalid="true" aria-describedby="title-error"{% endif %}>
+    {% if errors.title %}<span class="field-error" id="title-error" role="alert">{{ errors.title }}</span>{% endif %}
+  </div>
+  <div class="field">
+    <label for="description">Описание</label>
+    <textarea id="description" name="description" rows="7" maxlength="4000" required
+              {% if errors.description %}aria-invalid="true" aria-describedby="description-error"{% endif %}>{{ description }}</textarea>
+    {% if errors.description %}<span class="field-error" id="description-error" role="alert">{{ errors.description }}</span>{% endif %}
+  </div>
+  <div class="actions">
+    <button type="submit" class="button primary">Отправить заявку</button>
+    <a class="button secondary" href="{{ url_for('index') }}">Отмена</a>
+  </div>
+</form>
+{% endblock %}
